@@ -1,0 +1,9 @@
+default_stage:
+  default_modifiers:
+    QuantizationModifier:
+      targets: [Linear]
+      ignore: ['re:.*vision.*', lm_head, 're:.*lm_head$', 're:.*embed_tokens.*', 're:.*mlp\.gate$',
+        're:.*router$']
+      scheme: W8A8
+      bypass_divisibility_checks: false
+      requires_calibration_data: false

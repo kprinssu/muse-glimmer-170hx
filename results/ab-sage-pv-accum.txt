@@ -1,0 +1,24 @@
+== sage32
+  lpq tokens 167232 mean NLL >=32K: 0.5085
+ pf128k
+  Failed requests: 0 
+  Output token throughput (tok/s): 0.03 
+  Total token throughput (tok/s): 3578.00 
+  Mean TTFT (ms): 36631.63 
+ pf256k
+  Failed requests: 0 
+  Output token throughput (tok/s): 0.01 
+  Total token throughput (tok/s): 2869.96 
+  Mean TTFT (ms): 91338.52 
+(EngineCore pid=277) INFO 12-20 16:10:51 [flashinfer.py:141] SageAttention prefill active (min kv 32768, pv accum fp32, plan [(0, 8192, 32768)])
+== sage16
+  lpq tokens 167232 mean NLL >=32K: 0.5077
+ pf128k
+  Failed requests: 0 
+  Output token throughput (tok/s): 0.03 
+  Total token throughput (tok/s): 3636.69 
+  Mean TTFT (ms): 36040.34 
+ pf256k
+  Failed requests: 0 
+  Output token throughput (tok/s): 0.01 
+  Total token throughput (tok/s): 2952.67 

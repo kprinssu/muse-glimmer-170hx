@@ -1,0 +1,65 @@
+# bench/bench.sh-style run 2026-12-20: recipe + DFlash 4 + SageAttention >=32K, c6 at 200 W (max 8 users)
+== c1
+Successful requests:                     8         
+Failed requests:                         0         
+Output token throughput (tok/s):         102.74    
+Total token throughput (tok/s):          308.23    
+Mean TTFT (ms):                          232.17    
+P99 TTFT (ms):                           250.88    
+Mean TPOT (ms):                          9.30      
+P99 TPOT (ms):                           13.17     
+== c4
+Successful requests:                     32        
+Failed requests:                         0         
+Output token throughput (tok/s):         310.52    
+Total token throughput (tok/s):          931.55    
+Mean TTFT (ms):                          409.17    
+P99 TTFT (ms):                           884.55    
+Mean TPOT (ms):                          11.23     
+P99 TPOT (ms):                           17.63     
+== c8
+Successful requests:                     64        
+Failed requests:                         0         
+Output token throughput (tok/s):         492.81    
+Total token throughput (tok/s):          1478.42   
+Mean TTFT (ms):                          475.38    
+P99 TTFT (ms):                           1783.72   
+Mean TPOT (ms):                          14.46     
+P99 TPOT (ms):                           25.14     
+== pf8k
+Successful requests:                     4         
+Failed requests:                         0         
+Output token throughput (tok/s):         0.57      
+Total token throughput (tok/s):          4677.77   
+Mean TTFT (ms):                          1750.87   
+P99 TTFT (ms):                           1757.36   
+Mean TPOT (ms):                          0.00      
+P99 TPOT (ms):                           0.00      
+== pf32k
+Successful requests:                     3         
+Failed requests:                         0         
+Output token throughput (tok/s):         0.13      
+Total token throughput (tok/s):          4380.38   
+Mean TTFT (ms):                          7480.09   
+P99 TTFT (ms):                           7511.79   
+Mean TPOT (ms):                          0.00      
+P99 TPOT (ms):                           0.00      
+== pf64k
+Successful requests:                     2         
+Failed requests:                         0         
+Output token throughput (tok/s):         0.06      
+Total token throughput (tok/s):          4058.45   
+Mean TTFT (ms):                          16147.35  
+P99 TTFT (ms):                           16230.81  
+Mean TPOT (ms):                          0.00      
+P99 TPOT (ms):                           0.00      
+== pf128k
+Successful requests:                     2         
+Failed requests:                         0         
+Output token throughput (tok/s):         0.03      
+Total token throughput (tok/s):          3536.79   
+Mean TTFT (ms):                          37058.43  
+P99 TTFT (ms):                           37239.11  
+Mean TPOT (ms):                          0.00      
+P99 TPOT (ms):                           0.00      
+power avg 198 W, max 298 W (500 ms samples), SM avg 922 MHz, GPU max 60 C, no Xid

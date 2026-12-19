@@ -1,0 +1,93 @@
+== ls-lmcache
+ c1
+  Failed requests: 0 
+  Output token throughput (tok/s): 31.23 
+  Total token throughput (tok/s): 156.15 
+  Mean TTFT (ms): 289.51 
+  Mean TPOT (ms): 31.01 
+  P99 TPOT (ms): 31.32 
+ c32
+  Failed requests: 0 
+  Output token throughput (tok/s): 445.80 
+  Total token throughput (tok/s): 1337.39 
+  Mean TTFT (ms): 5330.34 
+  Mean TPOT (ms): 61.43 
+  P99 TPOT (ms): 71.13 
+ pf8k
+  Failed requests: 0 
+  Output token throughput (tok/s): 0.42 
+  Total token throughput (tok/s): 3422.43 
+  Mean TTFT (ms): 2393.38 
+  Mean TPOT (ms): 0.00 
+  P99 TPOT (ms): 0.00 
+(EngineCore pid=277) INFO 12-19 18:59:14 [utils.py:486]   linear    |   208 | CutlassInt8LinearKernel  | model.layers.[0-51].self_attn.{qkv_proj,o_proj,output_gate_proj}, model.layers.[0-51].mlp.gate_
+== ls-nolmcache
+ c1
+  Failed requests: 0 
+  Output token throughput (tok/s): 31.22 
+  Total token throughput (tok/s): 156.12 
+  Mean TTFT (ms): 287.45 
+  Mean TPOT (ms): 31.02 
+  P99 TPOT (ms): 31.32 
+ c32
+  Failed requests: 0 
+  Output token throughput (tok/s): 453.12 
+  Total token throughput (tok/s): 1359.35 
+  Mean TTFT (ms): 5165.46 
+  Mean TPOT (ms): 60.60 
+  P99 TPOT (ms): 69.85 
+ pf8k
+  Failed requests: 0 
+  Output token throughput (tok/s): 0.42 
+  Total token throughput (tok/s): 3428.11 
+  Mean TTFT (ms): 2389.40 
+  Mean TPOT (ms): 0.00 
+  P99 TPOT (ms): 0.00 
+(EngineCore pid=277) INFO 12-19 19:08:21 [utils.py:486]   linear    |   208 | CutlassInt8LinearKernel  | model.layers.[0-51].self_attn.{qkv_proj,o_proj,output_gate_proj}, model.layers.[0-51].mlp.gate_
+== ls-mnbt4096
+ c1
+  Failed requests: 0 
+  Output token throughput (tok/s): 31.27 
+  Total token throughput (tok/s): 156.34 
+  Mean TTFT (ms): 288.31 
+  Mean TPOT (ms): 30.98 
+  P99 TPOT (ms): 31.31 
+ c32
+  Failed requests: 0 
+  Output token throughput (tok/s): 448.17 
+  Total token throughput (tok/s): 1344.51 
+  Mean TTFT (ms): 3800.43 
+  Mean TPOT (ms): 63.96 
+  P99 TPOT (ms): 70.51 
+ pf8k
+  Failed requests: 0 
+  Output token throughput (tok/s): 0.42 
+  Total token throughput (tok/s): 3449.23 
+  Mean TTFT (ms): 2374.80 
+  Mean TPOT (ms): 0.00 
+  P99 TPOT (ms): 0.00 
+(EngineCore pid=277) INFO 12-19 19:17:10 [utils.py:486]   linear    |   208 | CutlassInt8LinearKernel  | model.layers.[0-51].self_attn.{qkv_proj,o_proj,output_gate_proj}, model.layers.[0-51].mlp.gate_
+== base-alllinear
+ c1
+  Failed requests: 0 
+  Output token throughput (tok/s): 38.53 
+  Total token throughput (tok/s): 192.66 
+  Mean TTFT (ms): 246.95 
+  Mean TPOT (ms): 25.08 
+  P99 TPOT (ms): 25.27 
+ c32
+  Failed requests: 0 
+  Output token throughput (tok/s): 520.43 
+  Total token throughput (tok/s): 1561.30 
+  Mean TTFT (ms): 4408.87 
+  Mean TPOT (ms): 52.93 
+  P99 TPOT (ms): 60.93 
+ pf8k
+  Failed requests: 0 
+  Output token throughput (tok/s): 0.48 
+  Total token throughput (tok/s): 3967.75 
+  Mean TTFT (ms): 2064.37 
+  Mean TPOT (ms): 0.00 
+  P99 TPOT (ms): 0.00 
+(EngineCore pid=277) INFO 12-19 19:26:37 [utils.py:486]   linear    |   260 | CutlassInt8LinearKernel  | model.layers.[0-51].self_attn.{qkv_proj,o_proj,output_gate_proj}, model.layers.[0-51].mlp.{gate
+ALLDONE

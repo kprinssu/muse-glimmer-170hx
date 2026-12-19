@@ -1,0 +1,122 @@
+== fa2-8192
+ pf8k
+  Failed requests: 0 
+  Output token throughput (tok/s): 0.49 
+  Total token throughput (tok/s): 4010.30 
+  Mean TTFT (ms): 2042.50 
+  Mean TPOT (ms): 0.00 
+  P99 TPOT (ms): 0.00 
+ pf32k
+  Failed requests: 0 
+  Output token throughput (tok/s): 0.11 
+  Total token throughput (tok/s): 3639.28 
+  Mean TTFT (ms): 9003.67 
+  Mean TPOT (ms): 0.00 
+  P99 TPOT (ms): 0.00 
+ pf128k
+  Failed requests: 0 
+  Output token throughput (tok/s): 0.02 
+  Total token throughput (tok/s): 2684.64 
+  Mean TTFT (ms): 48821.84 
+  Mean TPOT (ms): 0.00 
+  P99 TPOT (ms): 0.00 
+ c32
+  Failed requests: 0 
+  Output token throughput (tok/s): 429.63 
+  Total token throughput (tok/s): 2148.13 
+  Mean TTFT (ms): 4740.28 
+  Mean TPOT (ms): 56.01 
+  P99 TPOT (ms): 72.91 
+(EngineCore pid=277) INFO 12-19 20:28:05 [utils.py:486]   attention |   102 | FLASH_ATTN               | model.layers.[0-51].self_attn.attn, vision_encoder.transformer.[0-49].attn.attn
+== flashinfer-8192
+ pf8k
+  Failed requests: 0 
+  Output token throughput (tok/s): 0.49 
+  Total token throughput (tok/s): 4045.68 
+  Mean TTFT (ms): 2024.63 
+  Mean TPOT (ms): 0.00 
+  P99 TPOT (ms): 0.00 
+ pf32k
+  Failed requests: 0 
+  Output token throughput (tok/s): 0.11 
+  Total token throughput (tok/s): 3712.60 
+  Mean TTFT (ms): 8825.67 
+  Mean TPOT (ms): 0.00 
+  P99 TPOT (ms): 0.00 
+ pf128k
+  Failed requests: 0 
+  Output token throughput (tok/s): 0.02 
+  Total token throughput (tok/s): 2860.97 
+  Mean TTFT (ms): 45812.56 
+  Mean TPOT (ms): 0.00 
+  P99 TPOT (ms): 0.00 
+ c32
+  Failed requests: 0 
+  Output token throughput (tok/s): 520.77 
+  Total token throughput (tok/s): 2603.87 
+  Mean TTFT (ms): 4961.48 
+  Mean TPOT (ms): 42.06 
+  P99 TPOT (ms): 60.02 
+(EngineCore pid=277) INFO 12-19 20:34:53 [utils.py:486]   attention |    52 | FLASHINFER               | model.layers.[0-51].self_attn.attn
+(EngineCore pid=277) INFO 12-19 20:34:53 [utils.py:486]   attention |    50 | FLASH_ATTN               | vision_encoder.transformer.[0-49].attn.attn
+== fa2-16384
+ pf8k
+  Failed requests: 0 
+  Output token throughput (tok/s): 0.49 
+  Total token throughput (tok/s): 4003.34 
+  Mean TTFT (ms): 2046.03 
+  Mean TPOT (ms): 0.00 
+  P99 TPOT (ms): 0.00 
+ pf32k
+  Failed requests: 0 
+  Output token throughput (tok/s): 0.11 
+  Total token throughput (tok/s): 3665.19 
+  Mean TTFT (ms): 8939.88 
+  Mean TPOT (ms): 0.00 
+  P99 TPOT (ms): 0.00 
+ pf128k
+  Failed requests: 0 
+  Output token throughput (tok/s): 0.02 
+  Total token throughput (tok/s): 2553.17 
+  Mean TTFT (ms): 51335.94 
+  Mean TPOT (ms): 0.00 
+  P99 TPOT (ms): 0.00 
+ c32
+  Failed requests: 0 
+  Output token throughput (tok/s): 428.13 
+  Total token throughput (tok/s): 2140.64 
+  Mean TTFT (ms): 5574.90 
+  Mean TPOT (ms): 53.08 
+  P99 TPOT (ms): 73.28 
+(EngineCore pid=277) INFO 12-19 20:43:07 [utils.py:486]   attention |   102 | FLASH_ATTN               | model.layers.[0-51].self_attn.attn, vision_encoder.transformer.[0-49].attn.attn
+== fa2-32768
+ pf8k
+  Failed requests: 0 
+  Output token throughput (tok/s): 0.49 
+  Total token throughput (tok/s): 3991.75 
+  Mean TTFT (ms): 2052.02 
+  Mean TPOT (ms): 0.00 
+  P99 TPOT (ms): 0.00 
+ pf32k
+  Failed requests: 0 
+  Output token throughput (tok/s): 0.11 
+  Total token throughput (tok/s): 3668.07 
+  Mean TTFT (ms): 8932.89 
+  Mean TPOT (ms): 0.00 
+  P99 TPOT (ms): 0.00 
+ pf128k
+  Failed requests: 0 
+  Output token throughput (tok/s): 0.02 
+  Total token throughput (tok/s): 2484.80 
+  Mean TTFT (ms): 52748.68 
+  Mean TPOT (ms): 0.00 
+  P99 TPOT (ms): 0.00 
+ c32
+  Failed requests: 0 
+  Output token throughput (tok/s): 429.27 
+  Total token throughput (tok/s): 2146.37 
+  Mean TTFT (ms): 6850.68 
+  Mean TPOT (ms): 47.92 
+  P99 TPOT (ms): 73.29 
+(EngineCore pid=277) INFO 12-19 20:51:50 [utils.py:486]   attention |   102 | FLASH_ATTN               | model.layers.[0-51].self_attn.attn, vision_encoder.transformer.[0-49].attn.attn
+ALLDONE

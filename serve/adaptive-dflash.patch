@@ -1,0 +1,11 @@
+--- a/vllm/model_executor/models/qwen3_dflash2.py
++++ b/vllm/model_executor/models/qwen3_dflash2.py
+@@ -464,7 +464,7 @@
+     )
+
+
+-@support_torch_compile
++# Adaptive DFlash widths vary the second dimension. Capture the selector with each width.
+ class CandidateSelector(nn.Module):
+     def __init__(
+         self,

@@ -1,0 +1,69 @@
+# A/B 2026-12-20, c6 (124 SM) at 200 W, DFlash 4, FlashInfer; patched backend, VLLM_SAGE_PREFILL=0 (fi) vs 1 (sage), VLLM_SAGE_MIN_KV=32768
+== fi
+ pf8k
+  Failed requests: 0 
+  Output token throughput (tok/s): 0.58 
+  Total token throughput (tok/s): 4745.01 
+  Mean TTFT (ms): 1726.10 
+ pf32k
+  Failed requests: 0 
+  Output token throughput (tok/s): 0.13 
+  Total token throughput (tok/s): 4362.13 
+  Mean TTFT (ms): 7511.46 
+ pf64k
+  Failed requests: 0 
+  Output token throughput (tok/s): 0.06 
+  Total token throughput (tok/s): 3937.47 
+  Mean TTFT (ms): 16643.53 
+ pf128k
+  Failed requests: 0 
+  Output token throughput (tok/s): 0.03 
+  Total token throughput (tok/s): 3335.15 
+  Mean TTFT (ms): 39299.15 
+ c1
+  Failed requests: 0 
+  Output token throughput (tok/s): 78.60 
+  Total token throughput (tok/s): 393.01 
+  Mean TTFT (ms): 247.86 
+ c8
+  Failed requests: 0 
+  Output token throughput (tok/s): 355.62 
+  Total token throughput (tok/s): 1778.08 
+  Mean TTFT (ms): 809.33 
+== sage
+ pf8k
+  Failed requests: 0 
+  Output token throughput (tok/s): 0.58 
+  Total token throughput (tok/s): 4732.48 
+  Mean TTFT (ms): 1730.69 
+ pf32k
+  Failed requests: 0 
+  Output token throughput (tok/s): 0.13 
+  Total token throughput (tok/s): 4387.80 
+  Mean TTFT (ms): 7467.58 
+ pf64k
+  Failed requests: 0 
+  Output token throughput (tok/s): 0.06 
+  Total token throughput (tok/s): 4049.34 
+  Mean TTFT (ms): 16183.69 
+ pf128k
+  Failed requests: 0 
+  Output token throughput (tok/s): 0.03 
+  Total token throughput (tok/s): 3533.13 
+  Mean TTFT (ms): 37096.80 
+ c1
+  Failed requests: 0 
+  Output token throughput (tok/s): 81.76 
+  Total token throughput (tok/s): 408.78 
+  Mean TTFT (ms): 247.94 
+ c8
+  Failed requests: 0 
+  Output token throughput (tok/s): 359.58 
+  Total token throughput (tok/s): 1797.88 
+  Mean TTFT (ms): 836.36 
+(EngineCore pid=277) INFO 12-20 15:03:05 [flashinfer.py:137] SageAttention prefill active (min kv 32768, plan [(0, 8192, 32768)])
+
+# Prompt-token NLL on real text (vLLM source, 100K tokens), fi vs sage
+     0- 32768: NLL fi 0.6356 sage 0.6357 delta +0.0001
+ 32768- 65536: NLL fi 0.3921 sage 0.3934 delta +0.0014
+ 65536-100000: NLL fi 0.5405 sage 0.5427 delta +0.0022

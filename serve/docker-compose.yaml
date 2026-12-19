@@ -1,0 +1,68 @@
+# Muse-Glimmer 1.5 30B, LiberShift + W8A8 INT8, on one CMP 170HX (or any 80 GB sm80 card).
+# Image: built from serve/Dockerfile (serve/build.sh).
+services:
+  muse-glimmer:
+    image: ${MUSE_IMAGE:-vllm-kp-sm80:337d72efe}
+    container_name: muse-glimmer
+    init: true
+    restart: unless-stopped
+    shm_size: "16gb"
+    command:
+      - /models/Muse-Glimmer-1.5-30B-LiberShift-W8A8-INT8
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8000"
+      - --served-model-name
+      - muse-glimmer-1.5-30b
+      - --max-model-len
+      - auto
+      - --max-num-seqs
+      - "32"
+      - --gpu-memory-utilization
+      - "0.95"
+      - --enable-prefix-caching
+      - --attention-backend
+      - FLASHINFER
+      # The optional adaptive.env selects the patched image and load schedule.
+      - --speculative-config
+      - >-
+        {"method":"dflash","model":"/models/draft",${MUSE_DFLASH_OPTIONS:-"num_speculative_tokens":4}}
+      - --trust-remote-code
+      - --reasoning-parser
+      - muse_glimmer
+      - --enable-auto-tool-choice
+      - --tool-call-parser
+      - muse_glimmer
+      # Optional: LMCache, 16 GB host-RAM L1 + 400 GB disk L2. Drop these two lines to run without it.
+      - --kv-transfer-config
+      - '{"kv_connector":"LMCacheMPConnector","kv_connector_module_path":"lmcache.integration.vllm.lmcache_mp_connector","kv_role":"kv_both","kv_load_failure_policy":"recompute","kv_connector_extra_config":{"lmcache.mp.autostart":true,"lmcache.mp.autostart.server_args":"--l1-size-gb 16 --eviction-policy LRU --chunk-size 4096 --worker-registration-grace-seconds 31536000 --l2-adapter ''{\"type\":\"fs_native\",\"base_path\":\"/lmcache-l2\",\"max_capacity_gb\":400,\"eviction\":{\"eviction_policy\":\"LRU\",\"trigger_watermark\":0.9}}''"}}'
+    environment:
+      HF_HUB_OFFLINE: "1"
+      LMCACHE_TRACK_USAGE: "false"
+      VLLM_SAGE_PREFILL: "1"     # SageAttention for full-attention prefill once the context reaches VLLM_SAGE_MIN_KV
+      VLLM_SAGE_MIN_KV: "32768"
+      VLLM_SAGE_PV_ACCUM: "fp16"   # P·V accumulated in FP16: ~2-3% faster at 128K-256K, same NLL
+      VLLM_SAGE_SPARSE_KEEP: "0.375"  # 25% from 98,304 prefix tokens, 18.75% from 131,072. Use 1.0 for dense Sage.
+    volumes:
+      - ./models/Muse-Glimmer-1.5-30B-LiberShift-W8A8-INT8:/models/Muse-Glimmer-1.5-30B-LiberShift-W8A8-INT8:ro
+      - ./models/Muse-Glimmer-1.5-30B-assistant:/models/draft:ro   # DFlash-2 drafter (BF16)
+      - ${MUSE_L2:-./lmcache-l2}:/lmcache-l2
+      - ./jit-cache/triton:/root/.triton
+      - ./jit-cache/vllm:/root/.cache/vllm
+      - ./jit-cache/flashinfer:/root/.cache/flashinfer
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40m
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              capabilities: [gpu]
+              device_ids: ["0"]   # set to your card's index or UUID

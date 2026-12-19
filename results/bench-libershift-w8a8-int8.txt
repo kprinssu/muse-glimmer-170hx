@@ -1,0 +1,77 @@
+== c1 (conc=1 n=8 in=1024 out=512)
+Successful requests:                     8         
+Failed requests:                         0         
+Request throughput (req/s):              0.06      
+Output token throughput (tok/s):         31.40     
+Total token throughput (tok/s):          94.20     
+Mean TTFT (ms):                          291.46    
+P99 TTFT (ms):                           302.92    
+Mean TPOT (ms):                          31.34     
+P99 TPOT (ms):                           31.61     
+Median ITL (ms):                         31.30     
+== c4 (conc=4 n=32 in=1024 out=512)
+Successful requests:                     32        
+Failed requests:                         0         
+Request throughput (req/s):              0.22      
+Output token throughput (tok/s):         113.69    
+Total token throughput (tok/s):          341.06    
+Mean TTFT (ms):                          989.87    
+P99 TTFT (ms):                           1222.23   
+Mean TPOT (ms):                          33.31     
+P99 TPOT (ms):                           34.70     
+Median ITL (ms):                         32.90     
+== c16 (conc=16 n=64 in=1024 out=512)
+Successful requests:                     64        
+Failed requests:                         0         
+Request throughput (req/s):              0.63      
+Output token throughput (tok/s):         320.30    
+Total token throughput (tok/s):          960.89    
+Mean TTFT (ms):                          3363.66   
+P99 TTFT (ms):                           4657.89   
+Mean TPOT (ms):                          43.44     
+P99 TPOT (ms):                           49.39     
+Median ITL (ms):                         40.93     
+== c32 (conc=32 n=128 in=1024 out=512)
+Successful requests:                     128       
+Failed requests:                         0         
+Request throughput (req/s):              0.87      
+Output token throughput (tok/s):         447.38    
+Total token throughput (tok/s):          1342.15   
+Mean TTFT (ms):                          5262.74   
+P99 TTFT (ms):                           9135.03   
+Mean TPOT (ms):                          61.31     
+P99 TPOT (ms):                           70.87     
+Median ITL (ms):                         53.46     
+== pf8k (conc=1 n=4 in=8192 out=1)
+Successful requests:                     4         
+Failed requests:                         0         
+Request throughput (req/s):              0.42      
+Output token throughput (tok/s):         0.42      
+Total token throughput (tok/s):          3425.17   
+Mean TTFT (ms):                          2391.38   
+P99 TTFT (ms):                           2403.01   
+Mean TPOT (ms):                          0.00      
+P99 TPOT (ms):                           0.00      
+Median ITL (ms):                         0.00      
+== pf32k (conc=1 n=3 in=32768 out=1)
+Successful requests:                     3         
+Failed requests:                         0         
+Request throughput (req/s):              0.10      
+Output token throughput (tok/s):         0.10      
+Total token throughput (tok/s):          3175.02   
+Mean TTFT (ms):                          10319.99  
+P99 TTFT (ms):                           10386.91  
+Mean TPOT (ms):                          0.00      
+P99 TPOT (ms):                           0.00      
+Median ITL (ms):                         0.00      
+== pf128k (conc=1 n=2 in=131072 out=1)
+Successful requests:                     2         
+Failed requests:                         0         
+Request throughput (req/s):              0.02      
+Output token throughput (tok/s):         0.02      
+Total token throughput (tok/s):          2412.87   
+Mean TTFT (ms):                          54320.47  
+P99 TTFT (ms):                           54560.75  
+Mean TPOT (ms):                          0.00      
+P99 TPOT (ms):                           0.00      
+Median ITL (ms):                         0.00      

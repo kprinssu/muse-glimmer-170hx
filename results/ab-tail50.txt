@@ -1,0 +1,22 @@
+CMP 170HX (GA100, 124 SMs, 80 GB HBM2e, 200 W)
+Muse-Glimmer 1.5 30B LiberShift INT8 W8A8 all, DFlash-2 with 4 draft tokens
+FlashInfer + SageAttention 2.2 FP16 PV. Prefix threshold 32768.
+Dense KEEP=1.0 vs KEEP=0.5 plus sink, 32 local blocks and full final 256 query rows.
+
+Random prompts, single user, one output token, zero failed requests
+Prompt tokens   Samples per variant  Dense mean TTFT ms   Sparse mean TTFT ms
+131072          2                    36050.48             34401.21
+262144          1                    88711.95             81481.74
+
+Prompt log probabilities on 200000 tokens of vLLM Python source in sorted file order
+Positions [start,end)    Dense NLL   Sparse NLL   Relative change
+[32768,200000)           0.507676    0.508709     +0.204%
+[32768,100000)           0.468526    0.469562     +0.221%
+[100000,200000)          0.533997    0.535029     +0.193%
+[131072,200000)          0.537806    0.538915     +0.206%
+
+Needle depths (%)  2 10 15 20 25 30 40 50 60 70 80 95
+Pass criterion is an exact passphrase substring in a greedy 24-token completion.
+Source tokens    Dense   Sparse
+120000           12/12   12/12
+240000           12/12   12/12
